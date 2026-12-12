@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f2eb" />
+  <title>Wordle Studio — A calmer word game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wordle Studio home">
+        <span class="brand-mark">W<span>.</span></span>
+        <span><strong>WORDLE</strong><small>STUDIO</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-button" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">♫</button>
+        <button class="icon-button" id="statsOpen" title="Statistics" aria-label="Open statistics">▥</button>
+        <button class="icon-button" id="helpOpen" title="How to play" aria-label="How to play">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE DAILY WORD RITUAL</div>
+        <h1>A little wordplay.<br><em>A lot of satisfaction.</em></h1>
+        <p>Find the hidden five-letter word. Take your time, trust your instincts, and enjoy the process.</p>
+      </section>
+
+      <section class="game-panel">
+        <div class="game-toolbar">
+          <div class="mode-tabs" role="tablist" aria-label="Game mode">
+            <button class="mode-tab active" data-mode="classic">Classic</button>
+            <button class="mode-tab" data-mode="daily">Daily</button>
+            <button class="mode-tab" data-mode="time">Time attack</button>
+            <button class="mode-tab" data-mode="battle">Duel</button>
+          </div>
+          <div class="round-meta">
+            <span id="modeLabel">CLASSIC MODE</span>
+            <span class="meta-dot">·</span>
+            <span id="timer">00:00</span>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <span id="message" aria-live="polite">Make your first guess.</span>
+          <span class="attempt-count" id="attemptCount">01 / 06</span>
+        </div>
+
+        <div id="board" class="board" aria-label="Guess board"></div>
+        <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+
+        <div class="game-footer">
+          <button class="text-button" id="newGame">↻ New game</button>
+          <span id="modeHint">Six guesses. One hidden word.</span>
+        </div>
+      </section>
+
+      <section class="below-grid">
+        <article class="mini-card">
+          <span class="card-kicker">YOUR PROGRESS</span>
+          <div class="mini-stats">
+            <div><strong id="statPlayed">0</strong><span>Played</span></div>
+            <div><strong id="statWin">0%</strong><span>Win rate</span></div>
+            <div><strong id="statStreak">0</strong><span>Current streak</span></div>
+          </div>
+          <button class="inline-link" id="viewStats">View your statistics <span>↗</span></button>
+        </article>
+        <article class="mini-card quote-card">
+          <span class="card-kicker">A STUDIO NOTE</span>
+          <p>“Great words are discovered one letter at a time.”</p>
+          <span class="quote-mark">W.</span>
+        </article>
+      </section>
+      <footer class="site-footer">WORDLE STUDIO <span>—</span> MADE FOR THE LOVE OF WORDS</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="resultModal" hidden>
+    <section class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <button class="modal-close" data-close="resultModal" aria-label="Close">×</button>
+      <span class="card-kicker" id="resultEyebrow">ROUND COMPLETE</span>
+      <h2 id="resultTitle">Beautifully done.</h2>
+      <p id="resultText"></p>
+      <div class="result-word" id="resultWord"></div>
+      <div class="result-actions">
+        <button class="primary-button" id="resultNewGame">Play again</button>
+        <button class="secondary-button" id="shareResult">Copy result</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="statsModal" hidden>
+    <section class="modal wide-modal" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+      <button class="modal-close" data-close="statsModal" aria-label="Close">×</button>
+      <span class="card-kicker">YOUR WORD JOURNEY</span>
+      <h2 id="statsTitle">Your statistics</h2>
+      <div class="stats-grid">
+        <div><strong id="modalPlayed">0</strong><span>Games played</span></div>
+        <div><strong id="modalWin">0%</strong><span>Win rate</span></div>
+        <div><strong id="modalCurrent">0</strong><span>Current streak</span></div>
+        <div><strong id="modalBest">0</strong><span>Best streak</span></div>
+      </div>
+      <h3>Guess distribution</h3>
+      <div id="distribution" class="distribution"></div>
+      <h3>Achievements</h3>
+      <div id="achievements" class="achievements"></div>
+      <button class="secondary-button reset-button" id="resetStats">Reset statistics</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button class="modal-close" data-close="helpModal" aria-label="Close">×</button>
+      <span class="card-kicker">A QUICK GUIDE</span>
+      <h2 id="helpTitle">How to play</h2>
+      <p>Guess the five-letter word in six tries. After each guess, the tiles reveal how close you are.</p>
+      <div class="legend-row"><span class="legend-tile correct">A</span><span><b>Correct</b> — right letter, right place.</span></div>
+      <div class="legend-row"><span class="legend-tile present">B</span><span><b>Present</b> — right letter, wrong place.</span></div>
+      <div class="legend-row"><span class="legend-tile absent">C</span><span><b>Absent</b> — letter is not in the word.</span></div>
+      <p class="help-note">Classic is untimed. Daily gives you one shared word per date. Time Attack gives you 90 seconds. Duel is a local two-player pass-and-play challenge.</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
